@@ -1,0 +1,15 @@
+{
+  "name": "velox",
+  "version": "1.6.0",
+  "private": true,
+  "description": "Lightweight AI API gateway with secure provider routing, streaming and failover",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --check server.js && node --check public/app.js && node --test tests/*.test.js",
+    "bench:hot-path": "node scripts/bench-hot-path.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

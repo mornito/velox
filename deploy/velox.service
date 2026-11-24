@@ -1,0 +1,33 @@
+[Unit]
+Description=Velox AI Gateway
+Documentation=https://github.com/mornito/velox
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=velox
+Group=velox
+WorkingDirectory=/opt/velox
+EnvironmentFile=/etc/velox/velox.env
+Environment=NODE_ENV=production
+Environment=DATA_DIR=/var/lib/velox/data
+Environment=BACKUP_DIR=/var/lib/velox/backups
+Environment=STORAGE_ID_FILE=/etc/velox/storage.id
+ExecStart=/usr/bin/node /opt/velox/server.js
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=15
+KillSignal=SIGTERM
+UMask=0077
+StateDirectory=velox
+StateDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/velox /etc/velox/storage.id
+LimitNOFILE=8192
+
+[Install]
+WantedBy=multi-user.target

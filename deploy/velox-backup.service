@@ -1,0 +1,7 @@
+[Unit]
+Description=Velox daily off-volume backup
+ConditionPathIsMountPoint=/mnt/velox-backups
+
+[Service]
+Type=oneshot
+ExecStart=/opt/velox/deploy/backup-data.sh /mnt/velox-backups
